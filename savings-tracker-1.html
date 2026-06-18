@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Chose Different 💸</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@400;500&display=swap');
+
+  :root {
+    --bg: #0f0f0f;
+    --surface: #1a1a1a;
+    --card: #222222;
+    --green: #00e87a;
+    --green-dim: #00e87a22;
+    --gold: #ffd84d;
+    --text: #f0f0f0;
+    --muted: #666;
+    --border: #2e2e2e;
+    --radius: 16px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    padding: 24px 16px 80px;
+  }
+
+  h1, h2, .big-num {
+    font-family: 'Syne', sans-serif;
+  }
+
+  .header {
+    text-align: center;
+    padding: 32px 0 24px;
+  }
+
+  .header h1 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--text);
+  }
+
+  .header p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 6px;
+  }
+
+  /* TOTAL SAVED HERO */
+  .hero {
+    background: var(--green-dim);
+    border: 1px solid var(--green);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    text-align: center;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--green);
+    margin-bottom: 8px;
+  }
+
+  .big-num {
+    font-size: 56px;
+    font-weight: 800;
+    color: var(--green);
+    line-height: 1;
+    transition: transform 0.3s cubic-bezier(.34,1.56,.64,1);
+  }
+
+  .big-num.pop {
+    transform: scale(1.15);
+  }
+
+  .streak-badge {
+    display: inline-block;
+    margin-top: 12px;
+    background: var(--gold);
+    color: #0f0f0f;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    letter-spacing: 0.5px;
+  }
+
+  /* LOG FORM */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+
+  .card h2 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--text);
+  }
+
+  .categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .cat-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 13px;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .cat-btn:hover {
+    border-color: var(--green);
+    color: var(--text);
+  }
+
+  .cat-btn.active {
+    background: var(--green-dim);
+    border-color: var(--green);
+    color: var(--green);
+  }
+
+  .custom-input-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .field {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  label {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  input[type="text"],
+  input[type="number"] {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    padding: 12px 14px;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  input:focus {
+    border-color: var(--green);
+  }
+
+  .amount-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .preset-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 14px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    padding: 10px 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .preset-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .log-btn {
+    width: 100%;
+    background: var(--green);
+    color: #0f0f0f;
+    border: none;
+    border-radius: 12px;
+    padding: 16px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: all 0.15s;
+  }
+
+  .log-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+  .log-btn:active { transform: scale(0.98); }
+
+  /* HISTORY */
+  .entry {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    animation: slideIn 0.4s cubic-bezier(.34,1.56,.64,1) both;
+  }
+
+  .entry:last-child { border-bottom: none; }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .entry-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .entry-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  .entry-desc {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .entry-time {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .entry-amount {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--green);
+  }
+
+  .empty-state {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 24px 0;
+  }
+
+  /* CONFETTI OVERLAY */
+  #confetti-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  /* CHA-CHING TOAST */
+  .toast {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-120px);
+    background: var(--green);
+    color: #0f0f0f;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    padding: 14px 28px;
+    border-radius: 999px;
+    z-index: 1000;
+    transition: transform 0.4s cubic-bezier(.34,1.56,.64,1);
+    white-space: nowrap;
+  }
+
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* MINI CHART */
+  .bar-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    height: 80px;
+    margin-top: 12px;
+  }
+
+  .bar-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    height: 100%;
+    justify-content: flex-end;
+  }
+
+  .bar {
+    width: 100%;
+    background: var(--green);
+    border-radius: 4px 4px 0 0;
+    min-height: 4px;
+    transition: height 0.5s cubic-bezier(.34,1.56,.64,1);
+    opacity: 0.8;
+  }
+
+  .bar-label {
+    font-size: 10px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .no-chart {
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+    padding: 20px 0;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+<div class="toast" id="toast">💸 cha-ching! saved</div>
+
+<div class="header">
+  <h1>I Chose Different</h1>
+  <p>every skip is a win 🥳</p>
+</div>
+
+<!-- HERO TOTAL -->
+<div class="hero">
+  <div class="hero-label">total saved</div>
+  <div class="big-num" id="total">$0.00</div>
+  <div class="streak-badge" id="streak-badge">🔥 0 saves</div>
+</div>
+
+<!-- LOG FORM -->
+<div class="card">
+  <h2>log a skip</h2>
+
+  <div class="categories" id="categories">
+    <button class="cat-btn active" data-cat="☕ Coffee" onclick="selectCat(this)">☕ Coffee</button>
+    <button class="cat-btn" data-cat="🍔 Takeaway" onclick="selectCat(this)">🍔 Takeaway</button>
+    <button class="cat-btn" data-cat="🍕 Delivery" onclick="selectCat(this)">🍕 Delivery</button>
+    <button class="cat-btn" data-cat="🛒 Shopping" onclick="selectCat(this)">🛒 Shopping</button>
+    <button class="cat-btn" data-cat="✨ Other" onclick="selectCat(this)">✨ Other</button>
+  </div>
+
+  <div class="custom-input-row">
+    <div class="field">
+      <label>note (optional)</label>
+      <input type="text" id="note-input" placeholder="e.g. maccas drive-thru" />
+    </div>
+  </div>
+
+  <label>amount saved (AUD)</label>
+  <div class="amount-row" style="margin-top: 8px;">
+    <button class="preset-btn" onclick="setAmount(5)">$5</button>
+    <button class="preset-btn" onclick="setAmount(8)">$8</button>
+    <button class="preset-btn" onclick="setAmount(12)">$12</button>
+    <button class="preset-btn" onclick="setAmount(15)">$15</button>
+    <button class="preset-btn" onclick="setAmount(20)">$20</button>
+  </div>
+  <div class="custom-input-row" style="margin-bottom: 20px;">
+    <div class="field">
+      <label>or type your amount</label>
+      <input type="number" id="amount-input" placeholder="0.00" min="0" step="0.50" />
+    </div>
+  </div>
+
+  <button class="log-btn" onclick="logSave()">LOG THIS SAVE 💚</button>
+</div>
+
+<!-- CHART -->
+<div class="card">
+  <h2>savings by category</h2>
+  <div id="chart-area"><p class="no-chart">Log your first save to see the chart!</p></div>
+</div>
+
+<!-- HISTORY -->
+<div class="card">
+  <h2>saves log</h2>
+  <div id="history"><p class="empty-state">Nothing yet — your first skip goes here ✨</p></div>
+</div>
+
+<script>
+  let saves = JSON.parse(localStorage.getItem('saves') || '[]');
+  let selectedCat = '☕ Coffee';
+
+  function selectCat(el) {
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    selectedCat = el.dataset.cat;
+  }
+
+  function setAmount(n) {
+    document.getElementById('amount-input').value = n.toFixed(2);
+  }
+
+  function logSave() {
+    const amountRaw = parseFloat(document.getElementById('amount-input').value);
+    if (!amountRaw || amountRaw <= 0) {
+      document.getElementById('amount-input').style.borderColor = '#ff4d4d';
+      setTimeout(() => document.getElementById('amount-input').style.borderColor = '', 800);
+      return;
+    }
+    const note = document.getElementById('note-input').value.trim();
+    const entry = {
+      cat: selectedCat,
+      note,
+      amount: amountRaw,
+      ts: Date.now()
+    };
+    saves.unshift(entry);
+    localStorage.setItem('saves', JSON.stringify(saves));
+    document.getElementById('amount-input').value = '';
+    document.getElementById('note-input').value = '';
+    render();
+    celebrate(amountRaw);
+  }
+
+  function celebrate(amount) {
+    // toast
+    const toast = document.getElementById('toast');
+    toast.textContent = `💸 cha-ching! +$${amount.toFixed(2)} saved`;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2800);
+
+    // big num pop
+    const bigNum = document.getElementById('total');
+    bigNum.classList.add('pop');
+    setTimeout(() => bigNum.classList.remove('pop'), 400);
+
+    // confetti
+    runConfetti();
+
+    // audio
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const notes = [523.25, 659.25, 783.99, 1046.50];
+      notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.frequency.value = freq;
+        osc.type = 'sine';
+        gain.gain.setValueAtTime(0.18, ctx.currentTime + i * 0.1);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.1 + 0.3);
+        osc.start(ctx.currentTime + i * 0.1);
+        osc.stop(ctx.currentTime + i * 0.1 + 0.3);
+      });
+    } catch(e) {}
+  }
+
+  function render() {
+    const total = saves.reduce((s, e) => s + e.amount, 0);
+    document.getElementById('total').textContent = `$${total.toFixed(2)}`;
+
+    const badge = document.getElementById('streak-badge');
+    badge.textContent = `🔥 ${saves.length} save${saves.length !== 1 ? 's' : ''}`;
+
+    // history
+    const hist = document.getElementById('history');
+    if (!saves.length) {
+      hist.innerHTML = '<p class="empty-state">Nothing yet — your first skip goes here ✨</p>';
+    } else {
+      hist.innerHTML = saves.slice(0, 30).map(e => {
+        const icon = e.cat.split(' ')[0];
+        const label = e.cat.split(' ').slice(1).join(' ');
+        const desc = e.note ? `${label} — ${e.note}` : label;
+        const d = new Date(e.ts);
+        const when = d.toLocaleDateString('en-AU', { weekday:'short', month:'short', day:'numeric' }) + ' · ' + d.toLocaleTimeString('en-AU', { hour:'2-digit', minute:'2-digit' });
+        return `<div class="entry">
+          <div class="entry-left">
+            <div class="entry-icon">${icon}</div>
+            <div>
+              <div class="entry-desc">${desc}</div>
+              <div class="entry-time">${when}</div>
+            </div>
+          </div>
+          <div class="entry-amount">+$${e.amount.toFixed(2)}</div>
+        </div>`;
+      }).join('');
+    }
+
+    // chart
+    renderChart();
+  }
+
+  function renderChart() {
+    if (!saves.length) return;
+    const bycat = {};
+    saves.forEach(e => { bycat[e.cat] = (bycat[e.cat] || 0) + e.amount; });
+    const entries = Object.entries(bycat).sort((a,b) => b[1]-a[1]);
+    const max = Math.max(...entries.map(e => e[1]));
+    const area = document.getElementById('chart-area');
+    area.innerHTML = `<div class="bar-chart">${entries.map(([cat, amt]) => {
+      const pct = max > 0 ? (amt / max * 100) : 4;
+      const icon = cat.split(' ')[0];
+      return `<div class="bar-wrap">
+        <div class="bar" style="height:${pct}%"></div>
+        <div class="bar-label">${icon}<br/>$${amt.toFixed(0)}</div>
+      </div>`;
+    }).join('')}</div>`;
+  }
+
+  // CONFETTI
+  function runConfetti() {
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const pieces = Array.from({length: 80}, () => ({
+      x: Math.random() * canvas.width,
+      y: -10,
+      r: Math.random() * 7 + 3,
+      dx: (Math.random() - 0.5) * 4,
+      dy: Math.random() * 4 + 2,
+      color: ['#00e87a','#ffd84d','#ff6b6b','#00cfff','#c084fc'][Math.floor(Math.random()*5)],
+      rot: Math.random() * 360,
+      drot: (Math.random() - 0.5) * 8
+    }));
+    let frame;
+    let start = performance.now();
+    function draw(ts) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach(p => {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot * Math.PI / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.r, -p.r/2, p.r*2, p.r);
+        ctx.restore();
+        p.x += p.dx; p.y += p.dy; p.rot += p.drot; p.dy += 0.08;
+      });
+      if (ts - start < 2200) frame = requestAnimationFrame(draw);
+      else { ctx.clearRect(0, 0, canvas.width, canvas.height); cancelAnimationFrame(frame); }
+    }
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(draw);
+  }
+
+  render();
+</script>
+</body>
+</html>
